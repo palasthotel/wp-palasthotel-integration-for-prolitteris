@@ -40,12 +40,12 @@ class User extends _Component {
 		<table class="form-table">
 			<tr>
 				<th>
-					<label for="<?php echo esc_attr( $keyId ); ?>"><?php esc_html_e( 'Member ID', 'palasthotel-integration-for-prolitteris' ); ?></label></th>
+					<label for="<?php echo $keyId; ?>">Member ID</label></th>
 				<td>
 					<input
 						type="text"
-						name="<?php echo esc_attr( $keyId ); ?>"
-						id="<?php echo esc_attr( $keyId ); ?>"
+						name="<?php echo $keyId; ?>"
+						id="<?php echo $keyId; ?>"
 						value="<?php echo esc_attr( $this->getProLitterisId($user->ID)); ?>"
 						class="regular-text"
 					/>
@@ -53,30 +53,30 @@ class User extends _Component {
 			</tr>
 			<tr>
 				<th>
-					<label for="<?php echo esc_attr( $keyName ); ?>"><?php esc_html_e( 'First name', 'palasthotel-integration-for-prolitteris' ); ?></label></th>
+					<label for="<?php echo $keyName; ?>">Vorname</label></th>
 				<td>
 					<input
 						type="text"
-						name="<?php echo esc_attr( $keyName ); ?>"
-						id="<?php echo esc_attr( $keyName ); ?>"
+						name="<?php echo $keyName; ?>"
+						id="<?php echo $keyName; ?>"
 						value="<?php echo esc_attr( $this->getProLitterisName($user->ID)); ?>"
 						class="regular-text"
 					/>
-					<p class="description"><?php esc_html_e( 'Has to match the first name stored at ProLitteris.', 'palasthotel-integration-for-prolitteris' ); ?></p>
+					<p class="description">Der Vorname muss mit dem bei ProLitteris hinterlegten Vorname übereinstimmen.</p>
 				</td>
 			</tr>
 			<tr>
 				<th>
-					<label for="<?php echo esc_attr( $keySurname ); ?>"><?php esc_html_e( 'Last name', 'palasthotel-integration-for-prolitteris' ); ?></label></th>
+					<label for="<?php echo $keySurname; ?>">Nachname</label></th>
 				<td>
 					<input
 						type="text"
-						name="<?php echo esc_attr( $keySurname ); ?>"
-						id="<?php echo esc_attr( $keySurname ); ?>"
+						name="<?php echo $keySurname; ?>"
+						id="<?php echo $keySurname; ?>"
 						value="<?php echo esc_attr( $this->getProLitterisSurname($user->ID)); ?>"
 						class="regular-text"
 					/>
-					<p class="description"><?php esc_html_e( 'Has to match the last name stored at ProLitteris.', 'palasthotel-integration-for-prolitteris' ); ?></p>
+					<p class="description">Der Nachname muss mit dem bei ProLitteris hinterlegten Nachname übereinstimmen.</p>
 				</td>
 			</tr>
 		</table>
@@ -85,30 +85,38 @@ class User extends _Component {
 
 	public function save($user_id){
 
-		// core verifies the nonce of the profile form before these hooks run
-		// phpcs:disable WordPress.Security.NonceVerification.Missing
 		if ( !current_user_can( 'edit_user', $user_id ) )
 			return;
 
-		if(isset($_POST[Plugin::USER_META_PRO_LITTERIS_ID]) && !empty($_POST[Plugin::USER_META_PRO_LITTERIS_ID])){
-			update_user_meta( $user_id, Plugin::USER_META_PRO_LITTERIS_ID, intval($_POST[Plugin::USER_META_PRO_LITTERIS_ID]) );
-		} else {
-			delete_user_meta($user_id, Plugin::USER_META_PRO_LITTERIS_ID );
+		// The fields are only rendered for users that could edit posts at render time
+		// (see profile_fields). If they were not part of the form – e.g. the role is
+		// changed in the same request, or the user currently has a role without
+		// edit_posts – the keys are missing from $_POST and the stored values must
+		// stay untouched. Only an explicitly submitted empty field clears a value.
+		$this->saveField( $user_id, Plugin::USER_META_PRO_LITTERIS_ID, 'intval' );
+		$this->saveField( $user_id, Plugin::USER_META_PRO_LITTERIS_NAME, 'sanitize_text_field' );
+		$this->saveField( $user_id, Plugin::USER_META_PRO_LITTERIS_SURNAME, 'sanitize_text_field' );
+	}
+
+	/**
+	 * @param int $user_id
+	 * @param string $key
+	 * @param callable $sanitize
+	 */
+	private function saveField( $user_id, $key, $sanitize ) {
+		if ( ! array_key_exists( $key, $_POST ) ) {
+			return;
 		}
 
-		if(isset($_POST[Plugin::USER_META_PRO_LITTERIS_NAME]) && !empty($_POST[Plugin::USER_META_PRO_LITTERIS_NAME])){
-			update_user_meta( $user_id, Plugin::USER_META_PRO_LITTERIS_NAME, sanitize_text_field(wp_unslash($_POST[Plugin::USER_META_PRO_LITTERIS_NAME])) );
-		} else {
-			delete_user_meta( $user_id, Plugin::USER_META_PRO_LITTERIS_NAME);
+		$value = trim( wp_unslash( (string) $_POST[ $key ] ) );
+
+		// Same semantics as before: empty() treated "0" as "no value"
+		if ( $value === '' || $value === '0' ) {
+			delete_user_meta( $user_id, $key );
+			return;
 		}
 
-		if(isset($_POST[Plugin::USER_META_PRO_LITTERIS_SURNAME]) && !empty($_POST[Plugin::USER_META_PRO_LITTERIS_SURNAME])){
-			update_user_meta( $user_id, Plugin::USER_META_PRO_LITTERIS_SURNAME, sanitize_text_field(wp_unslash($_POST[Plugin::USER_META_PRO_LITTERIS_SURNAME])) );
-		} else {
-			delete_user_meta( $user_id, Plugin::USER_META_PRO_LITTERIS_SURNAME);
-		}
-		// phpcs:enable WordPress.Security.NonceVerification.Missing
-
+		update_user_meta( $user_id, $key, call_user_func( $sanitize, $value ) );
 	}
 
 
