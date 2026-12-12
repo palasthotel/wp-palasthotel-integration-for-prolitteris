@@ -37,6 +37,11 @@
     "unrs-resolver@1.12.2": true
   },
   "overrides": {
-    "serialize-javascript": "^7.1.3"
+    "serialize-javascript": "^7.1.3",
+    "node-gyp": "^13.2.0",
+    "css-what": "^8.1.0",
+    "markdownlint-cli": {
+      "minimatch": "^11.0.12"
+    }
   }
 }
