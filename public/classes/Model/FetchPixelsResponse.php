@@ -20,7 +20,7 @@ class FetchPixelsResponse extends _BaseAPIResponse {
 			return;
 		}
 
-		if ( empty( $this->data->domain ) || ! is_array( $this->data->pixelUids ) || count( $this->data->pixelUids ) <= 0 ) {
+		if ( empty( $this->data->domain ) || empty( $this->data->pixelUids ) || ! is_array( $this->data->pixelUids ) ) {
 			$this->error = new WP_Error( Plugin::ERROR_CODE_RESPONSE, "Unknown response: " . $response );
 
 			return;
