@@ -16,7 +16,7 @@ class FetchPixelsResponse extends _BaseAPIResponse {
 	public function __construct( string $response ) {
 		parent::__construct( $response );
 
-		if ( $response instanceof WP_Error ) {
+		if ( $this->error instanceof WP_Error ) {
 			return;
 		}
 
