@@ -7,3 +7,5 @@
 # pack staging directory
 /build
 *.zip
+/vendor
+/.phpunit.cache
