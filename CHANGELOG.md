@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.1.3](https://github.com/palasthotel/wp-palasthotel-integration-for-prolitteris/compare/v2.1.2...v2.1.3) (2026-12-14)
+
+
+### Bug Fixes
+
+* avoid a PHP warning when the pixel response has no pixel IDs ([8aff302](https://github.com/palasthotel/wp-palasthotel-integration-for-prolitteris/commit/8aff302c7a804f70babc9b325aa5d835b1ccf1a9))
+* show the error ProLitteris returns instead of a generic response error ([6c9e871](https://github.com/palasthotel/wp-palasthotel-integration-for-prolitteris/commit/6c9e87171c7adc22cb6e5f2d726f764e71b99650))
+
 ## [2.1.2](https://github.com/palasthotel/wp-palasthotel-integration-for-prolitteris/compare/v2.1.1...v2.1.2) (2026-12-14)
 
 
