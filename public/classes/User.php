@@ -97,31 +97,40 @@ class User extends _Component {
 			return;
 		}
 
-		// The fields are only rendered for users that could edit posts at render time
-		// (see profile_fields). If they were not part of the form – e.g. the role is
-		// changed in the same request, or the user currently has a role without
-		// edit_posts – the keys are missing from $_POST and the stored values must
-		// stay untouched. Only an explicitly submitted empty field clears a value.
-		$fields = array(
-			Plugin::USER_META_PRO_LITTERIS_ID      => 'intval',
-			Plugin::USER_META_PRO_LITTERIS_NAME    => 'sanitize_text_field',
-			Plugin::USER_META_PRO_LITTERIS_SURNAME => 'sanitize_text_field',
+		// The fields are only rendered if the edited user can edit posts at the time
+		// the form is displayed (see profile_fields). If they were not part of the
+		// form, the keys are missing from $_POST and the stored values must stay
+		// untouched. Only an explicitly submitted empty field clears a value.
+		$keys = array(
+			Plugin::USER_META_PRO_LITTERIS_ID,
+			Plugin::USER_META_PRO_LITTERIS_NAME,
+			Plugin::USER_META_PRO_LITTERIS_SURNAME,
 		);
 
-		foreach ( $fields as $key => $sanitize ) {
+		foreach ( $keys as $key ) {
 			if ( ! isset( $_POST[ $key ] ) || ! is_string( $_POST[ $key ] ) ) {
 				continue;
 			}
 
 			$value = sanitize_text_field( wp_unslash( $_POST[ $key ] ) );
 
-			// Same semantics as before: empty() treated "0" as "no value"
+			// A member ID consists of digits only. Anything else is rejected instead of
+			// being truncated (intval( "1234S" ) would silently store 1234) and leaves
+			// the stored ID untouched.
+			if ( Plugin::USER_META_PRO_LITTERIS_ID === $key && '' !== $value ) {
+				if ( ! ctype_digit( $value ) ) {
+					continue;
+				}
+				$value = ltrim( $value, '0' );
+			}
+
+			// An empty field or "0" clears the value (as the former empty() check did).
 			if ( '' === $value || '0' === $value ) {
 				delete_user_meta( $user_id, $key );
 				continue;
 			}
 
-			update_user_meta( $user_id, $key, call_user_func( $sanitize, $value ) );
+			update_user_meta( $user_id, $key, $value );
 		}
 	}
 
