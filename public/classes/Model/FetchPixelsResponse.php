@@ -16,11 +16,11 @@ class FetchPixelsResponse extends _BaseAPIResponse {
 	public function __construct( string $response ) {
 		parent::__construct( $response );
 
-		if ( $response instanceof WP_Error ) {
+		if ( $this->error instanceof WP_Error ) {
 			return;
 		}
 
-		if ( empty( $this->data->domain ) || ! is_array( $this->data->pixelUids ) || count( $this->data->pixelUids ) <= 0 ) {
+		if ( empty( $this->data->domain ) || empty( $this->data->pixelUids ) || ! is_array( $this->data->pixelUids ) ) {
 			$this->error = new WP_Error( Plugin::ERROR_CODE_RESPONSE, "Unknown response: " . $response );
 
 			return;

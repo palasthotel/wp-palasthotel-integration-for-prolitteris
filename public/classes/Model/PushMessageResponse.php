@@ -5,14 +5,19 @@ namespace Palasthotel\ProLitteris\Model;
 use Palasthotel\ProLitteris\Plugin;
 use WP_Error;
 
-/**
- * @property Message|null message
- */
 class PushMessageResponse extends _BaseAPIResponse {
 
+	/**
+	 * @var Message|null
+	 */
+	public ?Message $message = null;
 
 	public function __construct( string $response, $post_id ) {
 		parent::__construct( $response );
+
+		if ( $this->error instanceof WP_Error ) {
+			return;
+		}
 
 		if ( empty( $this->data->pixelUid ) || ! is_string( $this->data->pixelUid ) ) {
 

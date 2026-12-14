@@ -7,7 +7,6 @@ use Palasthotel\ProLitteris\Model\Pixel;
 use Palasthotel\ProLitteris\Plugin;
 use Palasthotel\ProLitteris\Tests\Unit\TestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
-use PHPUnit\Framework\Attributes\Group;
 
 class FetchPixelsResponseTest extends TestCase {
 
@@ -25,11 +24,9 @@ class FetchPixelsResponseTest extends TestCase {
 	}
 
 	/**
-	 * KNOWN BUG: with a domain but without "pixelUids", the constructor reads the undefined
-	 * property $this->data->pixelUids (no isset check) and PHP raises a warning, which fails
-	 * the test run. The correct behaviour is an error response.
+	 * A response with a domain but without "pixelUids" is an error response and must not
+	 * raise an "Undefined property" warning.
 	 */
-	#[Group( 'known-bug' )]
 	public function test_response_without_pixel_uids_is_an_error(): void {
 		$raw      = '{"domain":"pixel.test"}';
 		$response = new FetchPixelsResponse( $raw );
