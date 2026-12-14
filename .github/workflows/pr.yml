@@ -26,3 +26,25 @@ jobs:
         dist/gutenberg.js
         dist/gutenberg.asset.php
         cli/wp-cli.php
+
+  # Lives here, not in the shared workflow: wp-plugin-pr.yml has no input to run tests.
+  phpunit:
+    name: PHPUnit (${{ matrix.php-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php-version: ["8.2", "8.3", "8.4", "8.5"]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php-version }}
+          coverage: none
+          tools: composer
+      - run: composer validate --strict
+      - run: composer install --no-interaction --no-progress --prefer-dist
+      - run: vendor/bin/phpunit
+      - name: Known bugs (expected to fail until fixed)
+        run: vendor/bin/phpunit --group known-bug
+        continue-on-error: true

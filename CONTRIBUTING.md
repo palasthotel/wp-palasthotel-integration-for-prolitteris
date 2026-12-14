@@ -59,6 +59,7 @@ See [README.md](README.md#repository-layout).
 npm ci
 npm run build                     # → public/dist/
 (cd public && composer install)   # → public/vendor/
+composer install                  # → vendor/, test tooling (PHPUnit, Brain Monkey)
 npx wp-env start                  # http://localhost:8888, admin / password
 ```
 
@@ -67,7 +68,7 @@ npx wp-env start                  # http://localhost:8888, admin / password
 from [palasthotel/github-workflows](https://github.com/palasthotel/github-workflows),
 which has to be checked out next to this repository, and needs `composer`, because the
 packed copy gets its dependencies installed without dev dependencies and the composer
-files are dropped from it. Run `npm run build` first.
+files stay in it (the wordpress.org review asks for them next to `vendor/`). Run `npm run build` first.
 
 The main file `public/palasthotel-integration-for-prolitteris.php` must keep its name. WordPress identifies an
 installed plugin by `<directory>/<main file>` and stores that pair in `active_plugins`;
@@ -75,6 +76,13 @@ renaming it deactivates the plugin on every site at the next update.
 
 `public/dist/` and `public/vendor/` are generated and gitignored. The release builds them, so there is nothing
 to commit and no stale asset to review.
+
+## Tests
+
+`composer test` (or `vendor/bin/phpunit`) runs the PHP unit tests in `tests/`. They are pure unit
+tests with [Brain Monkey](https://brain-wp.github.io/BrainMonkey/): WordPress functions are stubbed, no
+WordPress is loaded, and all test data is synthetic. Tests of known bugs are in the `known-bug` group, which is
+excluded by default; run them with `vendor/bin/phpunit --group known-bug`.
 
 ## Versions
 
@@ -89,6 +97,6 @@ entries alone.
 
 ## Checks
 
-Every PR runs `php -l` against PHP 8.2 to 8.5, builds the editor sidebar, packs the
+Every PR runs PHPUnit and `php -l` against PHP 8.2 to 8.5, builds the editor sidebar, packs the
 plugin and asserts that the payload holds every file the plugin enqueues and none of the
 repository-only ones, and checks the version carriers agree.

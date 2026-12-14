@@ -44,7 +44,9 @@ updates:
           - "*"
 
   - package-ecosystem: "composer"
-    directory: "/public"
+    directories:
+      - "/"
+      - "/public"
     schedule:
       interval: "weekly"
       day: "monday"

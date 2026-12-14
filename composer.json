@@ -1,0 +1,28 @@
+{
+  "name": "palasthotel/palasthotel-integration-for-prolitteris-dev",
+  "description": "Development tooling (PHPUnit) for Palasthotel Integration for ProLitteris. Not shipped: the plugin itself lives in public/.",
+  "type": "project",
+  "license": "GPL-3.0-or-later",
+  "require": {
+    "php": ">=8.2"
+  },
+  "require-dev": {
+    "brain/monkey": "^2.6",
+    "phpunit/phpunit": "^11.5"
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Palasthotel\\ProLitteris\\": "public/classes/",
+      "Palasthotel\\ProLitteris\\Tests\\": "tests/"
+    }
+  },
+  "config": {
+    "platform": {
+      "php": "8.2.0"
+    },
+    "sort-packages": true
+  },
+  "scripts": {
+    "test": "phpunit"
+  }
+}
