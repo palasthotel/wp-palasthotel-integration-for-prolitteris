@@ -1,5 +1,5 @@
 === Palasthotel Integration for ProLitteris ===
-Contributors: palasthotel, edwardbock, janaeggebrecht
+Contributors: palasthotel, edwardbock, janaeggebrecht, kroppenstedt
 Donate link: https://palasthotel.de/
 Tags: prolitteris, copyright, remuneration, switzerland, counting pixel
 Requires at least: 6.6
