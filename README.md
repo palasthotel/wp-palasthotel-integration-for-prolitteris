@@ -111,6 +111,8 @@ database tables are unchanged, so pixels, reports and project code keep working.
 | `public/dist/` | compiled editor sidebar - **generated**, not in the repository |
 | `public/vendor/` | composer dependencies (html2text) - **generated**, not in the repository |
 | `public/composer.json`, `public/composer.lock` | what `public/vendor/` is installed from |
+| `composer.json`, `composer.lock` | dev tooling only (PHPUnit, Brain Monkey), not shipped - not the plugin's dependencies |
+| `phpunit.xml.dist`, `tests/` | PHP unit tests |
 | `src/` | editor sidebar JavaScript source |
 | `languages/` | the translations up to 2.0, not shipped - translate.wordpress.org provides them, these are for importing there |
 | `palasthotel-integration-for-prolitteris.php` | DEV wrapper, loads `public/` when the repository is checked out into `wp-content/plugins/` |
@@ -124,6 +126,8 @@ npm run build                                   # → public/dist/
 (cd public && composer install)                 # → public/vendor/
 npx wp-env start                                # http://localhost:8888, admin / password
 npm run pack                                    # → build/palasthotel-integration-for-prolitteris/ and the zip
+composer install                                # → vendor/, the test tooling in the repository root
+composer test                                   # PHPUnit
 ```
 
 `npm run pack` runs the shared `pack.sh` from
