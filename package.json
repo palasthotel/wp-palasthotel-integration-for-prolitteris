@@ -20,10 +20,10 @@
   },
   "devDependencies": {
     "@cyclonedx/webpack-plugin": "5.3.3",
-    "@wordpress/components": "^45.0.0",
+    "@wordpress/components": "^45.1.0",
     "@wordpress/data": "^11.0.0",
     "@wordpress/date": "^6.0.0",
-    "@wordpress/editor": "^16.1.0",
+    "@wordpress/editor": "^16.3.0",
     "@wordpress/element": "^10.0.0",
     "@wordpress/i18n": "^7.0.0",
     "@wordpress/plugins": "^8.0.0",
