@@ -1,5 +1,14 @@
 # Changelog
 
+## [2.1.2](https://github.com/palasthotel/wp-palasthotel-integration-for-prolitteris/compare/v2.1.1...v2.1.2) (2026-12-14)
+
+
+### Bug Fixes
+
+* **deps:** override vulnerable transitive build dependencies ([8a8070f](https://github.com/palasthotel/wp-palasthotel-integration-for-prolitteris/commit/8a8070f2435780f0fa233283e01c873f7aff64bc))
+* keep ProLitteris user meta when profile fields are not submitted ([feb3ffa](https://github.com/palasthotel/wp-palasthotel-integration-for-prolitteris/commit/feb3ffa396be4cd6bd9cd28bcb1a50e276359549))
+* reject non-numeric ProLitteris member IDs and simplify user meta saving ([1188eb4](https://github.com/palasthotel/wp-palasthotel-integration-for-prolitteris/commit/1188eb4e6eaf4c0b7287e0ae72efa12c5eb611f5))
+
 ## [2.1.1](https://github.com/palasthotel/wp-palasthotel-integration-for-prolitteris/compare/v2.1.0...v2.1.1) (2026-10-08)
 
 
