@@ -5,7 +5,7 @@ Tags: prolitteris, copyright, remuneration, switzerland, counting pixel
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 2.1.2
+Stable tag: 2.1.3
 License: GPL-3.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -78,6 +78,11 @@ It is this plugin. Up to version 1.6.4 it was only available on GitHub, installe
 6. The image originator of a media file, reported along with the posts that use the image.
 
 == Changelog ==
+
+= 2.1.3 =
+**Bug Fixes**
+* avoid a PHP warning when the pixel response has no pixel IDs (8aff302)
+* show the error ProLitteris returns instead of a generic response error (6c9e871)
 
 = 2.1.2 =
 **Bug Fixes**
